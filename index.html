@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>숫자 맞추기 게임</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    input {
+      font-size: 20px;
+      padding: 5px;
+      width: 120px;
+      text-align: center;
+    }
+    button {
+      font-size: 16px;
+      padding: 5px 10px;
+    }
+    .result {
+      margin-top: 20px;
+    }
+    .box {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      margin: 3px;
+      font-weight: bold;
+      color: white;
+    }
+    .green { background: green; }
+    .yellow { background: orange; }
+    .gray { background: gray; }
+  </style>
+</head>
+<body>
+
+<h1>숫자 맞추기 게임 🎯</h1>
+
+<input type="text" id="guess" maxlength="5" placeholder="5자리">
+<button onclick="check()">확인</button>
+
+<div class="result" id="result"></div>
+
+<script>
+  // 랜덤 5자리 생성
+  let answer = "";
+  while (answer.length < 5) {
+    let num = Math.floor(Math.random() * 10);
+    if (!answer.includes(num)) {
+      answer += num;
+    }
+  }
+
+  console.log("정답:", answer); // 테스트용
+
+  function check() {
+    const input = document.getElementById("guess").value;
+    const resultDiv = document.getElementById("result");
+
+    if (input.length !== 5) {
+      alert("5자리 숫자 입력!");
+      return;
+    }
+
+    let resultHTML = "";
+
+    for (let i = 0; i < 5; i++) {
+      let boxClass = "gray";
+
+      if (input[i] === answer[i]) {
+        boxClass = "green";
+      } else if (answer.includes(input[i])) {
+        boxClass = "yellow";
+      }
+
+      resultHTML += `<div class="box ${boxClass}">${input[i]}</div>`;
+    }
+
+    resultDiv.innerHTML += `<div>${resultHTML}</div>`;
+  }
+</script>
+
+</body>
+</html>
